@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "bun run vercel-build",
+  "installCommand": "bun install",
+  "devCommand": "bun run dev",
+  "regions": ["cdg1"],
+  "env": {
+    "NEXTAUTH_URL": "@nextauth-url"
+  },
+  "build": {
+    "env": {
+      "NEXTAUTH_SECRET": "@nextauth-secret",
+      "DATABASE_URL": "@database-url",
+      "STRIPE_SECRET_KEY": "@stripe-secret-key",
+      "STRIPE_WEBHOOK_SECRET": "@stripe-webhook-secret"
+    }
+  },
+  "functions": {
+    "app/api/stripe/webhook/route.ts": {
+      "memory": 512,
+      "maxDuration": 30
+    }
+  },
+  "crons": []
+}
